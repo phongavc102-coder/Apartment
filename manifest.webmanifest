@@ -1,0 +1,30 @@
+{
+ "name": "Q-Apartment BIM – Căn hộ cho thuê 01 Phan Thúc Duyện",
+ "short_name": "Q-Apartment",
+ "description": "Mô hình BIM 3D, bảng thống kê, tiến độ 4D, vận hành căn hộ Q Apartment",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0e151d",
+ "theme_color": "#0e151d",
+ "lang": "vi",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
