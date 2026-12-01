@@ -418,7 +418,7 @@ const ISSUES0=[
  ['Biện pháp','Trung bình','Bản vẽ cọc vây + hệ chống (14/09/2026) ghi hạng mục “CONCEPT”: cần biện pháp thi công tầng hầm được phê duyệt (tính toán cọc vây D300 L=8 m, hệ chống H200×200×8×12, quan trắc lún nhà lân cận).','HAM']];
 ISSUES0.push(
  ['Hồ sơ','Cao','Cao độ tầng tum lệch giữa các bộ: KC ghi dầm mái tum +19,950 (thông thủy ≈ 1,75 m) và cấp nước ghi mái +20,000; mặt cắt KT (tr.25) thể hiện tum cao 3,0 m (+21,2) thuộc khu vực vượt phép; ban công tum ghi C+17,200. Mô hình dựng theo mặt cắt KT – cần TVTK thống nhất.','TUM'],
- ['RFI','Trung bình','Hệ điện mặt trời E-101 ghi 36 tấm × 620 W (≈ 97 m² tấm), nhưng mặt bằng mái chỉ đặt được ≈ 18 tấm kích thước thật (pergola + mái tum, tránh 2 bồn 4.000 L và buồng thang máy). Đề nghị TVTK bổ sung MB bố trí pin / khung đỡ.','MAI'],
+ ['RFI','Trung bình','Hệ điện mặt trời E-101 ghi 36 tấm × 620 W (≈ 97 m² tấm), nhưng KHÔNG có mặt bằng bố trí tấm pin (MB mái KT tr.12 và E-205 không thể hiện). Theo các mặt mái thật chỉ đặt được ≈ 10 tấm (7 trên pergola x 3,1–9,81, 2 sau bồn nước, 1 trên mái buồng thang) ≈ 6,2 kWp; mái máy phát, đỉnh giếng thang máy, khoảng thông tầng và phần x 0–3,1 m (không có pergola) không đặt được. Đề nghị TVTK bổ sung MB bố trí pin + khung đỡ (tải gió) hoặc giảm công suất hệ cho phù hợp.','MAI'],
  ['Hồ sơ','Cao','THIẾU HỒ SƠ KẾT CẤU THÉP: bộ KC (81 tr.) không có bản vẽ/thuyết minh thép nào, trong khi KT dùng nhiều cấu kiện thép chịu lực: cầu thang khung I200 (KT tr.84–85), sàn giả khoảng lùi 3 m khung I300×150 + xà gồ 50×100 (KT tr.90), pergola I200 + kèo 60×60 (KT tr.12), sàn/bậc hồ bơi khung hộp 40×80 (KT tr.87–88). Cần TVTK bổ sung: tính toán, tiết diện, liên kết bản mã – bu lông neo vào BTCT, mối hàn, sơn chống gỉ/mạ kẽm, thống kê thép hình.',''],
  ['An toàn','Cao','Cầu thang bộ duy nhất (lối thoát nạn) làm bằng khung thép I200 nhưng hồ sơ chưa có giải pháp bảo vệ chịu lửa (sơn chống cháy/bọc) – ghi chú chung KC yêu cầu thang R60. Cần bổ sung chỉ định chống cháy cho thép thang.',''],
  ['Hồ sơ','Cao','Hồ bơi trên sàn tum (thành nổi 1,2 m, sâu 1,2–1,6 m ≈ 14–16 kN/m² nước): bộ KC chưa thể hiện hồ bơi/tải hồ bơi; MEP chỉ có nguồn DB.POOL, chưa có bản vẽ lọc tuần hoàn, xả đáy, bù nước, chống thấm – cần bổ sung.','TUM'],
@@ -1013,32 +1013,37 @@ obj('mep','T1','HATCH','Nắp thăm bể nước ngầm',{'Vị trí':'Sàn tầ
     box(20.11,XE-0.12,0.0,0.12,zt-0.45,zt+1.2,CB);box(20.11,XE-0.12,wB(21)-0.12,wB(21),zt-0.45,zt+1.2,CB);
     box(XE-0.14,XE+0.02,3.66,wB(XE),zt-0.48,zt-0.4,ST,{edges:false});
     signTex(XE+0.003,0.35,3.45,zt+0.45,zt+1.45);});
-  obj('khungthep','MAI','PERGOLA','Giàn pergola: khung sắt I200 + kèo sắt 60×60×1,4 + thanh sắt 15×15×1,2 sơn nâu giả gỗ',{'Vật liệu':'Khung sắt I200, kèo 60×60×1,4, thanh 15×15×1,2 – sơn nâu giả gỗ (KT tr.12 MB mái)','Phủ':'Pin mặt trời đặt trên khung (theo MB mái MEP)','Ghi chú':'Chưa có bản vẽ kết cấu thép (tiết diện cột, liên kết, bản mã)'},'P8',()=>{
-    const zt=zr+0.12;for(let i=0;i<6;i++){const x=0.3+i*1.9;box(x-0.1,x+0.1,0.15,0.35,z,zt,PAL.woodM);}
-    box(0.2,GX['3'],0.15,0.35,zt-0.2,zt,PAL.woodM);for(let x=0.3;x<GX['3'];x+=1.9)box(x-0.03,x+0.03,0.3,4.3,zt-0.06,zt,PAL.woodM);for(let y=0.4;y<4.3;y+=0.12)box(0.2,GX['3'],y,y+0.015,zt,zt+0.015,PAL.woodM,{edges:false});
-    for(let x=1;x<GX['3'];x+=2)box(x,x+0.04,0.3,4.2,zt-0.08,zt-0.06,PAL.lightW,{edges:false});});
+  obj('khungthep','MAI','PERGOLA','Giàn pergola: khung sắt I200 + kèo sắt 60×60×1,4 + thanh sắt 15×15×1,2 sơn nâu giả gỗ',{'Vị trí':'x 3,1 → 9,81 m (trục 5 + 3.100 → trục 3), y 0,2 → 3,4 m – che khu thư giãn tầng tum (KT tr.12 MB mái)','Vật liệu':'Khung sắt I200; kèo 60×60×1,4 @540 (5 × 480 + 60); thanh 15×15×1,2 sơn nâu – sơn nâu giả gỗ','Phần x 0 → 3,1 m':'Không có pergola – để trống (cây xanh tầng tum)','Ghi chú':'Chưa có bản vẽ kết cấu thép (tiết diện cột, liên kết, bản mã); chưa có thiết kế khung đỡ pin mặt trời trên pergola'},'P8',()=>{
+    const zt=zr+0.12,x0=3.1,x1=9.81,y0=0.2,y1=3.4;
+    [[3.1,3.3],[6.0,6.2],[9.61,9.81]].forEach(([a,b])=>{box(a,b,y0,y0+0.2,z,zt,PAL.woodM);box(a,b,y0,y1,zt-0.2,zt,PAL.woodM);});
+    box(x0,x1,y0,y0+0.2,zt-0.2,zt,PAL.woodM);box(x0,x1,y1-0.2,y1,zt-0.2,zt,PAL.woodM);
+    for(let k=0;k<6;k++){const y=y0+0.2+0.48+k*0.54;if(y>y1-0.25)break;box(3.3,9.61,y,y+0.06,zt-0.06,zt,PAL.woodM);}
+    for(let x=3.36;x<9.6;x+=0.11)box(x,x+0.015,y0+0.2,y1-0.2,zt,zt+0.015,mk(MT.metal,'#4a3a2e'),{edges:false});
+    for(let x=4;x<9.5;x+=2)box(x,x+0.04,0.4,3.2,zt-0.08,zt-0.06,PAL.lightW,{edges:false});});
 })();
 /* ---------- MÁI: bồn nước, pin mặt trời, thiết bị ---------- */
 (function(){const z=lv('MAI').z;
-  [[3.2,'BON-1'],[6.95,'BON-2']].forEach(([x0,id],i)=>obj('be','MAI',id,'BỒN nước inox nằm ngang 4.000 L (khác với bể ngầm)',{'Loại':'BỒN inox 304 nằm ngang, đặt trên mái (MEP P-104, P-205)','Dung tích':'4.000 L (W=4000L)','Kích thước':'Ø ≈ 1,40 m × dài ≈ 2,65 m','Số lượng':'2 bồn (bồn '+(i+1)+'/2)','Cấp nước':'Từ bể ngầm qua bơm P1 → bồn mái → bơm tăng áp PP1/PP2 (Q=4 m³/h, H=30 m) → các căn','Phụ kiện':'Phao cơ, van khóa D50, ống xả tràn D40, ống thông hơi D50, van xả cặn D40'},'P12',()=>{
-    const y=5.0;cylA([x0,y,z+0.85],[x0+2.65,y,z+0.85],0.7,24,mk(MT.metal,'#dfe2e5'),{capM:mk(MT.metal,'#d0d3d6')});
+  [[3.7,'BON-1'],[6.85,'BON-2']].forEach(([x0,id],i)=>obj('be','MAI',id,'BỒN nước inox nằm ngang 4.000 L (khác với bể ngầm)',{'Loại':'BỒN inox 304 nằm ngang, đặt trên mái (MEP P-104, P-205)','Dung tích':'4.000 L (W=4000L)','Kích thước':'Ø ≈ 1,40 m × dài ≈ 2,65 m','Số lượng':'2 bồn (bồn '+(i+1)+'/2)','Cấp nước':'Từ bể ngầm qua bơm P1 → bồn mái → bơm tăng áp PP1/PP2 (Q=4 m³/h, H=30 m) → các căn','Phụ kiện':'Phao cơ, van khóa D50, ống xả tràn D40, ống thông hơi D50, van xả cặn D40'},'P12',()=>{
+    const y=4.42;cylA([x0,y,z+0.85],[x0+2.65,y,z+0.85],0.7,24,mk(MT.metal,'#dfe2e5'),{capM:mk(MT.metal,'#d0d3d6')});
     for(let k=0;k<4;k++){const x=x0+0.25+k*0.72;box(x,x+0.04,y-0.72,y+0.72,z+0.15,z+1.55,mk(MT.metal,'#c7cacd'),{edges:false});}
     [x0+0.4,x0+2.25].forEach(x=>{box(x-0.08,x+0.08,y-0.6,y+0.6,z,z+0.35,PAL.steel);});cylV(x0+1.3,y,0.22,z+1.5,z+1.65,14,mk(MT.metal,'#cfd2d5'));cylA([x0+2.65,y,z+0.5],[x0+3.2,y,z+0.5],0.04,8,PAL.steel);}));
   obj('mep','MAI','PP','Cụm bơm tăng áp PP1, PP2 + tủ điều khiển',{'Thông số':'2 bơm Q = 4 m³/h, H = 30 m (1 chạy 1 dự phòng)','Bản vẽ':'P-104, E-110/111'},'P12',()=>{
-    [1.0,1.7].forEach(x=>{box(x-0.25,x+0.25,4.6,5.2,z,z+0.1,PAL.conc);cylA([x,4.7,z+0.3],[x,5.05,z+0.3],0.12,12,mk(MT.metal,'#2f5fa8'));cylV(x,5.1,0.11,z+0.18,z+0.55,12,mk(MT.metal,'#2f5fa8'));});
-    box(0.5,1.0,wB(1)-0.45,wB(1)-0.2,z+0.3,z+1.3,PAL.white);cylA([0.8,5.0,z+0.55],[3.2,5.0,z+0.55],0.04,8,PAL.steel);});
+    [8.3,8.9].forEach(x=>{box(x-0.25,x+0.25,5.35,5.95,z,z+0.1,PAL.conc);cylA([x,5.45,z+0.3],[x,5.8,z+0.3],0.12,12,mk(MT.metal,'#2f5fa8'));cylV(x,5.85,0.11,z+0.18,z+0.55,12,mk(MT.metal,'#2f5fa8'));});
+    box(0.5,1.0,wB(1)-0.45,wB(1)-0.2,z+0.3,z+1.3,PAL.white);cylA([8.3,5.2,z+0.4],[9.5,5.2,z+0.4],0.04,8,PAL.steel);});
   obj('mep','MAI','INV','Inverter 20 kW + tủ DC/AC điện mặt trời',{'Thông số':'Inverter 20 kW, chống sét lan truyền DC 2P','Bản vẽ':'E-101 (xem bản vẽ điện NLMT)'},'P12',()=>{box(9.4,9.85,wB(9.6)-0.35,wB(9.6)-0.15,z+0.3,z+1.1,PAL.white);box(8.9,9.3,wB(9.1)-0.3,wB(9.1)-0.15,z+0.4,z+1.0,mk(MT.metal,'#c4c7c4'));});
-  obj('mep','MAI','TAC','Quạt tạo áp cầu thang 6 kW',{'Thông số':'6 kW, tín hiệu báo cháy','Bản vẽ':'E-105'},'P12',()=>{box(10.3,11.3,3.6,4.6,z,z+0.15,PAL.conc);cylA([10.8,4.1,z+0.15],[10.8,4.1,z+0.95],0.42,18,mk(MT.metal,'#9ea3a8'));box(10.6,11.0,3.0,3.6,z+0.3,z+0.7,mk(MT.metal,'#9ea3a8'));});
-  obj('mep','MAI','LPS','Kim thu sét + dây xuống (hệ chống sét)',{'Thông số':'Hệ tiếp địa R < 4 Ω, kim thu sét','Bản vẽ':'LN-201, LN-301'},'P12',()=>{[[0.4,0.4],[0.4,wB(0)-0.4],[9.7,0.4],[14.0,4.9]].forEach(([x,y])=>{cylV(x,y,0.015,z,z+1.6,6,PAL.steel,{edges:false});cylV(x,y,0.05,z,z+0.1,8,PAL.steel);});});
-  /* pin mặt trời: 36 tấm 620 W theo E-101 – đặt trên khung pergola + mái tum + mái lõi */
-  const pos=[];const tilt=0.17;
-  for(let r=0;r<2;r++)for(let c=0;c<4;c++)pos.push([0.4+c*2.38,0.25+r*1.16,z+0.35]);      // trên pergola (8)
-  for(let c=0;c<4;c++)pos.push([0.4+c*2.38,2.57,z+0.35]);                                    // pergola hàng 3 (4)
-  for(let r=0;r<2;r++)for(let c=0;c<2;c++)pos.push([10.2+c*1.95,1.35+r*1.25,z+0.25]);        // mái lõi (4)
-  pos.push([0.25,5.25,z+0.25]);pos.push([0.25,3.1,z+0.25]);                                   // mái tum trái (2)
-  obj('solar','MAI','PV-ARR','Hệ pin mặt trời: 18 tấm bố trí được / 36 tấm theo E-101',{'Tấm':'620 Wp mono, ≈ 2,38 × 1,13 m','Theo hồ sơ':'36 tấm × 620 W ≈ 22,3 kWp, 2 string, inverter 20 kW','Mô hình':pos.length+' tấm đặt được trên mái tum / pergola / mái lõi','Ghi chú':'Diện tích mái khả dụng không đủ cho 36 tấm kích thước thật – xem mục Vấn đề'},'P12',()=>{
-    pos.forEach(([x,y,zz])=>{const w=1.13,L=2.27;const c=[x+L/2,y+w/2,zz+0.18];obox(c,[L/2,0,0],[0,w/2*Math.cos(tilt),w/2*Math.sin(tilt)],[0,-0.02*Math.sin(tilt),0.02*Math.cos(tilt)],PAL.pv);
-      bar([x+0.2,y+0.1,zz-0.25],[x+0.2,y+0.1,zz+0.08],0.04,PAL.steel,{edges:false});bar([x+L-0.2,y+w-0.1,zz-0.25],[x+L-0.2,y+w-0.1,zz+0.28],0.04,PAL.steel,{edges:false});});});
+  obj('mep','MAI','TAC','Quạt tạo áp cầu thang 6 kW',{'Thông số':'6 kW, tín hiệu báo cháy','Bản vẽ':'E-105'},'P12',()=>{box(10.3,11.3,4.0,5.0,z,z+0.15,PAL.conc);cylA([10.8,4.5,z+0.15],[10.8,4.5,z+0.95],0.42,18,mk(MT.metal,'#9ea3a8'));box(11.3,11.8,4.3,4.7,z+0.3,z+0.7,mk(MT.metal,'#9ea3a8'));});
+  obj('mep','MAI','LPS','Kim thu sét + dây xuống (hệ chống sét)',{'Thông số':'Hệ tiếp địa R < 4 Ω, kim thu sét','Bản vẽ':'LN-201, LN-301'},'P12',()=>{[[0.4,0.4],[0.4,wB(0)-0.4],[9.71,0.3],[11.85,4.95]].forEach(([x,y])=>{cylV(x,y,0.015,z,z+1.6,6,PAL.steel,{edges:false});cylV(x,y,0.05,z,z+0.1,8,PAL.steel);});});
+  /* pin mặt trời: hồ sơ chỉ có sơ đồ nguyên lý 36 × 620 W (MEP tr.3–4), KHÔNG có MB bố trí. Mô hình chỉ đặt trên các mặt mái có thật
+     theo KT tr.12 / E-205, không chồng lên bồn nước, buồng thang máy, ống xả máy phát, quạt tạo áp và khoảng thông tầng */
+  const pos=[];const tilt=0.17,W=1.13,Lp=2.27,cw=W*Math.cos(tilt);
+  for(let r=0;r<3;r++)for(let c=0;c<2;c++)pos.push([3.35+c*2.37,0.22+r*(cw+0.04),z+0.42,0]);   // trên pergola, nằm ngang (6)
+  pos.push([8.25,0.3,z+0.42,1]);                                                                 // trên pergola, đứng (1)
+  pos.push([3.4,5.25,z+0.3,0]);pos.push([5.8,5.25,z+0.3,0]);                                     // mái tum sau bồn nước (2)
+  pos.push([9.9,1.5,z+0.3,1]);                                                                   // mái buồng thang bộ (1)
+  obj('solar','MAI','PV-ARR','Hệ pin mặt trời: '+pos.length+' tấm bố trí được / 36 tấm theo sơ đồ E-101',{'Tấm':'620 Wp mono, ≈ 2,27 × 1,13 m','Theo hồ sơ':'36 tấm × 620 W ≈ 22,3 kWp, inverter 20 kW (chỉ có sơ đồ nguyên lý MEP tr.3–4)','Mô hình':pos.length+' tấm ≈ '+fmt(pos.length*0.62,1)+' kWp: 7 trên pergola (x 3,1–9,81), 2 sau bồn nước, 1 trên mái buồng thang','Không đặt được':'Mái máy phát (ống xả + kim thu sét), giếng thang máy (OH cao hơn mái), khoảng thông tầng trục 3–2 (không có sàn mái), phần x 0–3,1 m phía trục A (không có pergola)','Ghi chú':'Cần TVTK bổ sung MB bố trí pin + khung đỡ, hoặc giảm công suất hệ (vấn đề I12)'},'P12',()=>{
+    pos.forEach(([x,y,zz,port])=>{const ax=port?W:Lp,ay=port?Lp:W,ca=ay*Math.cos(tilt),c=[x+ax/2,y+ca/2,zz+ay*Math.sin(tilt)/2];
+      obox(c,[ax/2,0,0],[0,ay/2*Math.cos(tilt),ay/2*Math.sin(tilt)],[0,-0.02*Math.sin(tilt),0.02*Math.cos(tilt)],PAL.pv);
+      [[x+0.15,y+0.1,zz],[x+ax-0.15,y+0.1,zz],[x+0.15,y+ca-0.1,zz+ay*Math.sin(tilt)],[x+ax-0.15,y+ca-0.1,zz+ay*Math.sin(tilt)]].forEach(([px,py,pz])=>bar([px,py,z+(port&&x>9.8?0:0.0)+0.02],[px,py,pz-0.02],0.035,PAL.steel,{edges:false}));});});
 })();
 /* ---------- phòng (Rooms – khối bán trong suốt) ---------- */
 const RM={HAM:[['Kho + giặt sấy',0.2,4.3],['P. kỹ thuật điện nước + WC',4.3,6.9],['Khu để xe máy',6.9,9.9],['Khu để xe máy',14.0,17.8]],
