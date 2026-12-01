@@ -490,10 +490,10 @@ function obj(cat,lvId,mark,type,params,phase,fn){const e=add(cat,lvId,mark,type,
 const MT={plain:0,conc:1,wood:2,tile:3,glass:4,water:5,metal:6,grass:7,asph:8,leaf:9,slat:11,fab:12,emis:13,pv:14,pave:15,plaster:16,marble:17,ribs:18,ceramic:19,tex:20,mirror:21,dark:22,soil:23,epoxy:24};
 const mk=(m,c)=>({m,c});
 const PAL={
- ext:mk(MT.plaster,'#e9dcc4'), int:mk(MT.plaster,'#f3f0ea'), ceil:mk(MT.plaster,'#f7f6f2'),
+ ext:{m:MT.plaster,c:'#e9dcc4',p:1}, extA:{m:MT.plaster,c:'#e9dcc4',p:2}, rail:{m:MT.plain,c:'#f2f2f0',p:4}, int:mk(MT.plaster,'#f3f0ea'), ceil:mk(MT.plaster,'#f7f6f2'),
  conc:mk(MT.conc,'#a19e97'), concD:mk(MT.conc,'#8d897f'), screed:mk(MT.conc,'#aaa69e'),
  woodF:mk(MT.wood,'#b3835a'), tileG:mk(MT.tile,'#b9b6af'), tileW:mk(MT.tile,'#e6e3dd'), tileOut:mk(MT.pave,'#c9c0b2'), marble:mk(MT.marble,'#ebe6dd'), stair:mk(MT.marble,'#e1dbd0'),
- frame:mk(MT.metal,'#3a3029'), glass:mk(MT.glass,'#8fb8cc'), glassD:mk(MT.glass,'#5c7a8c'), steel:mk(MT.metal,'#c8ccd0'), black:mk(MT.metal,'#2a2a2c'), white:mk(MT.plain,'#f2f2f0'),
+ frame:{m:MT.metal,c:'#3a3029',p:3}, glass:{m:MT.glass,c:'#8fb8cc',p:5}, glassD:mk(MT.glass,'#5c7a8c'), steel:mk(MT.metal,'#c8ccd0'), black:mk(MT.metal,'#2a2a2c'), white:mk(MT.plain,'#f2f2f0'),
  woodD:mk(MT.wood,'#7a5236'), woodL:mk(MT.wood,'#c69c6e'), woodM:mk(MT.wood,'#9b6a44'), veneer:mk(MT.plain,'#d8c7ad'),
  linen:mk(MT.fab,'#ebe7df'), duvet:mk(MT.fab,'#9aa8b3'), duvet2:mk(MT.fab,'#c9b8a1'), sofa:mk(MT.fab,'#a99d8f'), sofa2:mk(MT.fab,'#6f7c74'), pillow:mk(MT.fab,'#d6c7a8'),
  ceramic:mk(MT.ceramic,'#f6f6f4'), mirror:mk(MT.mirror,'#9aa4ab'), stone:mk(MT.marble,'#dcd6cc'), dark:mk(MT.dark,'#151618'),
@@ -532,7 +532,7 @@ function earclip(P,n){
 function face(P,M,o={}){
   const tr=M.m===MT.glass||M.m===MT.water||o.tr;const ms=msh(tr),a=ms.a,n=newell(P),c=C(M.c);
   const tris=o.concave?earclip(P,n):fanT(P.length);
-  for(const t of tris)for(const k of t){const p=P[k],nn=o.N?o.N[k]:n,uv=o.uv?o.uv[k]:[0,0];a.push(p[0],p[1],p[2],nn[0],nn[1],nn[2],c[0],c[1],c[2],M.m,0,uv[0],uv[1]);}
+  for(const t of tris)for(const k of t){const p=P[k],nn=o.N?o.N[k]:n,uv=o.uv?o.uv[k]:[0,0];a.push(p[0],p[1],p[2],nn[0],nn[1],nn[2],c[0],c[1],c[2],M.m+(M.p?32*M.p:0),0,uv[0],uv[1]);}
   if(o.edges!==false){for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];ms.l.push(p[0],p[1],p[2],q[0],q[1],q[2]);}}
 }
 function area2(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1];}return s/2;}
@@ -854,7 +854,7 @@ UNIT_LV.forEach((L,i)=>{const z0=lv(L).z,zTop=nextZ(L)-0.05-0.4,H=zTop-z0;
       box(a0,a1,0,0.2,z0,z0+0.15,PAL.ext);windowFrame('x',a0,a1,0.1,z0+0.15,zTop,0.08,PAL.frame,5);for(let q=1;q<3;q++){const zz=z0+0.15+(zTop-z0-0.15)*q/3;box(a0,a1,0.06,0.14,zz-0.02,zz+0.02,PAL.frame);}});return;}
     const ops=k===1?[{a0:(a0+a1)/2-0.7,a1:(a0+a1)/2+0.7,s:0.85,h:1.4}]:(k===0?[{a0:a0+0.4,a1:a0+2.2,s:0.85,h:1.4},{a0:a0+3.3,a1:a0+4.9,s:0.85,h:1.4}]:[{a0:a1-2.2,a1:a1-0.4,s:0.85,h:1.4},{a0:a1-4.9,a1:a1-3.3,s:0.85,h:1.4}]);
     obj('tuong',L,'T-A'+(k+1)+'-'+L,'Tường bao 200 trục A + cửa sổ SN-02',Object.assign({'Chiều dày':'200','Cửa sổ':ops.length+' × SN-02 (nhôm Xingfa + kính CL 8 mm), bậu 850'},wp),'P9',()=>{
-      wallOps('x',a0,a1,0,0.2,z0,zTop,ops,PAL.ext);ops.forEach(o=>{windowFrame('x',o.a0,o.a1,0.1,z0+o.s,z0+o.s+o.h);box(o.a0-0.05,o.a1+0.05,-0.08,0.0,z0+o.s-0.04,z0+o.s,PAL.ext);});});});
+      wallOps('x',a0,a1,0,0.2,z0,zTop,ops,PAL.ext);ops.forEach(o=>{windowFrame('x',o.a0,o.a1,0.1,z0+o.s,z0+o.s+o.h);box(o.a0-0.05,o.a1+0.05,-0.08,0.0,z0+o.s-0.04,z0+o.s,PAL.extA);});});});
   /* mặt tiền trục 1 */
   if(L==='T1'||L==='TL'){if(L==='T1')obj('kinh',L,'MT-T1','Mặt tiền kính sảnh (tầng 1 + lửng) + cửa DN-01',{'Cửa chính':'DN-01 2000×3800, 2 cánh mở, nhôm + kính CL 8 mm + giả gỗ','Vách':'Kính cường lực khung nhôm màu đồng'},'P11',()=>{
       const x=XE-0.1,y0=3.35,y1=wB(XE)-0.15,zt=lv('T2').z-0.45;windowFrame('y',y0,y1,x,0,zt,0.1,PAL.frame,4);box(x-0.05,x+0.05,y0,y1,3.85,3.92,PAL.frame);
@@ -880,23 +880,23 @@ function facBox(y0,y1,z0,z1,label){ // hộp hoa bo góc R200, sâu 500
   const r=0.2,n=5,P=[];const xo=FAC.xo,xi=FAC.xi;
   P.push([xi,y0]);for(let i=0;i<=n;i++){const a=-Math.PI/2+i/n*Math.PI/2;P.push([xo-r+r*Math.cos(a),y0+r+r*Math.sin(a)]);}
   for(let i=0;i<=n;i++){const a=i/n*Math.PI/2;P.push([xo-r+r*Math.cos(a),y1-r+r*Math.sin(a)]);}P.push([xi,y1]);
-  prism(P,z0,z1,PAL.ext);for(let k=1;k<=2;k++){const zz=z0+(z1-z0)*k/3;box(xo-0.004,xo+0.004,y0+0.2,y1-0.2,zz-0.008,zz+0.008,mk(MT.plaster,'#cdbfa6'),{edges:false});}
+  prism(P,z0,z1,PAL.extA);for(let k=1;k<=2;k++){const zz=z0+(z1-z0)*k/3;box(xo-0.004,xo+0.004,y0+0.2,y1-0.2,zz-0.008,zz+0.008,mk(MT.plaster,'#cdbfa6'),{edges:false});}
   box(xi+0.06,xo-0.06,y0+0.08,y1-0.08,z1-0.06,z1-0.02,PAL.soil,{edges:false});
   for(let y=y0+0.3;y<y1-0.2;y+=0.42)plant((xi+xo)/2,y,z1-0.08,0.7,Math.floor(y*7));
   for(let y=y0+0.35;y<y1-0.3;y+=0.55){const len=0.35+rnd()*0.6;obox([xo+0.05,y,z1-0.05-len/2],[0.03,0,0],[0,0.1,0],[0,0,len/2],[PAL.leaf,PAL.leaf3][Math.floor(rnd()*2)],{edges:false});}}
 function facGlass(y0,y1,z,h=1.0){railingGlass([FAC.xo-0.05,y0],[FAC.xo-0.05,y1],z,h);}
-function facWall(y0,y1,z0,z1,t=0.3){box(FAC.xo-t,FAC.xo,y0,y1,z0,z1,PAL.ext);}
+function facWall(y0,y1,z0,z1,t=0.3){box(FAC.xo-t,FAC.xo,y0,y1,z0,z1,PAL.extA);}
 function facSide(z,xa,xb){railingGlass([21.93,0.06],[xa,0.06],z,1.1);railingGlass([21.93,wB(21.9)-0.06],[xb,wB(xb)-0.06],z,1.1);} // lan can kính 2 đầu ban công (giả định)
 const FACADE={
   T2:{d:'Tầng 2: lan can kính CL cao 1.000 (y 0–3,7 và 4,2–5,9), trụ 500 (y 3,7–4,2) cao đến hộp hoa tầng 3, dải tường 520 phía trục B',f:z=>{
-    box(FAC.xo-0.42,FAC.xo-0.02,0.15,3.7,z,z+0.35,PAL.ext);box(FAC.xo-0.38,FAC.xo-0.06,0.2,3.65,z+0.3,z+0.33,PAL.soil,{edges:false});for(let y=0.4;y<3.6;y+=0.45)plant(FAC.xo-0.22,y,z+0.3,0.55,Math.floor(y*5));
-    box(FAC.xo-0.42,FAC.xo-0.02,4.2,5.9,z,z+0.35,PAL.ext);for(let y=4.4;y<5.8;y+=0.45)plant(FAC.xo-0.22,y,z+0.3,0.55,Math.floor(y*5));
+    box(FAC.xo-0.42,FAC.xo-0.02,0.15,3.7,z,z+0.35,PAL.extA);box(FAC.xo-0.38,FAC.xo-0.06,0.2,3.65,z+0.3,z+0.33,PAL.soil,{edges:false});for(let y=0.4;y<3.6;y+=0.45)plant(FAC.xo-0.22,y,z+0.3,0.55,Math.floor(y*5));
+    box(FAC.xo-0.42,FAC.xo-0.02,4.2,5.9,z,z+0.35,PAL.extA);for(let y=4.4;y<5.8;y+=0.45)plant(FAC.xo-0.22,y,z+0.3,0.55,Math.floor(y*5));
     railingGlass([FAC.xo-0.45,0.06],[FAC.xo-0.45,3.7],z,1.1);railingGlass([FAC.xo-0.45,4.2],[FAC.xo-0.45,5.9],z,1.1);facWall(3.7,4.2,z,8.43,0.5);facWall(5.9,wB(XE)-0.02,z,13.38,0.3);facSide(z,FAC.xo-0.45,FAC.xo-0.3);}},
   T3:{d:'Tầng 3: hộp hoa 4.200 phía trục A (cao 8,43 → 10,30), phía trục B lan can kính 1.700 + tường bình phong có vòm R850',f:z=>{
     facBox(0.0,4.2,8.43,10.3);facGlass(4.2,5.9,z+0.09);
-    frontArchWall(FAC.xo-0.3,FAC.xo,3.7,5.9,10.3,13.38,[{yc:5.05,w:1.7,hs:0.85}],PAL.ext);facSide(z,FAC.xi,FAC.xo-0.3);}},
+    frontArchWall(FAC.xo-0.3,FAC.xo,3.7,5.9,10.3,13.38,[{yc:5.05,w:1.7,hs:0.85}],PAL.extA);facSide(z,FAC.xi,FAC.xo-0.3);}},
   T4:{d:'Tầng 4: hộp hoa 4.200 phía trục A (11,80 → 13,10), lam đứng 500 (y 1,885–2,385) lên đến tầng 5; phía trục B tấm che nắng 2.720 (+13,40)',f:z=>{
-    facBox(0.0,4.2,11.8,13.1);facWall(1.885,2.385,13.1,16.1,0.5);box(FAC.xo-0.6,FAC.xo,3.7,wB(XE)-0.02,13.38,13.5,PAL.ext);facSide(z,FAC.xi,FAC.xo-0.3);}},
+    facBox(0.0,4.2,11.8,13.1);facWall(1.885,2.385,13.1,16.1,0.5);box(FAC.xo-0.6,FAC.xo,3.7,wB(XE)-0.02,13.38,13.5,PAL.extA);facSide(z,FAC.xi,FAC.xo-0.3);}},
   T5:{d:'Tầng 5: hộp hoa 2.710 phía trục B (14,80 → 16,10); phía trục A tường bình phong dày 300 có 2 vòm R690 (rộng 1.385 / 1.315) + lan can kính CL trong ô vòm',f:z=>{
     facBox(3.7,wB(XE)-0.02,14.8,16.1);
     frontArchWall(FAC.xo-0.3,FAC.xo,0.0,3.7,z,18.15,[{yc:1.1925,w:1.385,hs:1.51},{yc:3.0425,w:1.315,hs:1.545}],PAL.ext);
@@ -1025,15 +1025,15 @@ obj('mep','T1','HATCH','Nắp thăm bể nước ngầm',{'Vị trí':'Sàn tầ
     [1.3,3.5,5.7,7.9].forEach(x=>{table(x,2.0,0.7,0.7,z,true);chair(x-0.5,2.0,z,0,PAL.woodL);chair(x+0.5,2.0,z,Math.PI,PAL.woodL);chair(x,1.5,z,Math.PI/2,PAL.woodL);chair(x,2.5,z,-Math.PI/2,PAL.woodL);});
     box(0.25,9.8,0.12,0.5,z,z+0.55,PAL.ext);for(let x=0.6;x<9.6;x+=0.7)plant(x,0.31,z+0.4,0.8,Math.floor(x));
     for(let x=1.0;x<6.0;x+=0.6)plant(x,3.75,z,0.75,Math.floor(x*2));});
-  const sBars=(xa,za,xb,zb,y,h=1.2,sp=0.16)=>{const n=Math.max(1,Math.round((xb-xa)/sp));for(let k=0;k<=n;k++){const t=k/n,x=xa+(xb-xa)*t,zz=za+(zb-za)*t;bar([x,y,zz],[x,y,zz+h],0.015,PAL.white,{edges:false});}
+  const sBars=(xa,za,xb,zb,y,h=1.2,sp=0.16)=>{const n=Math.max(1,Math.round((xb-xa)/sp));for(let k=0;k<=n;k++){const t=k/n,x=xa+(xb-xa)*t,zz=za+(zb-za)*t;bar([x,y,zz],[x,y,zz+h],0.015,PAL.rail,{edges:false});}
     bar([xa,y,za+h],[xb,y,zb+h],0.04,PAL.white);bar([xa,y,za+0.08],[xb,y,zb+0.08],0.03,PAL.white,{edges:false});};
   obj('lancan','TUM','LC-TUM','Lan can thanh sắt 15×15×1,2 sơn trắng H=1200 – tầng tum và khu hồ bơi',{'Loại':'Thanh sắt 15×15×1,2 sơn trắng, khoảng cách ≈ 160, cao 1.200 (KT tr.14, 25, 88)','Khu hồ bơi':'Lan can đặt trên mặt sàn khu thư giãn / đỉnh thành hồ (+1,2 m so với sàn tum) theo MC 1-1, 2-2 hồ bơi (KT tr.88): dọc trục A, dọc trục B và dọc mép khoảng thông tầng (x 15,61; y 1,4 → 6,2)','Bậc lên':'Lan can chạy theo dốc bậc ở phía trục A và phía khoảng thông tầng','Ghi chú':'Đỉnh lan can khu hồ bơi cao +2,4 m so với sàn tum'},'P11',()=>{
-    railingBars([0.2,0.1],[GX['3'],0.1],z+0.55,0.65,PAL.white,0.16);railingBars([GX['3'],0.08],[14.61,0.08],z,1.2,PAL.white,0.16);
-    sBars(14.61,z,15.61,z+1.2,0.08);railingBars([15.61,0.08],[20.11,0.08],z+1.2,1.2,PAL.white,0.16);
-    railingBars([15.61,wB(15.61)-0.12],[20.11,wB(20.11)-0.12],z+1.2,1.2,PAL.white,0.16);railingBars([20.06,0.08],[20.06,wB(20.06)-0.12],z+1.2,1.2,PAL.white,0.16);
-    railingBars([GX['3']+0.05,wB(GX['3'])-0.12],[15.61,wB(15.61)-0.12],z,1.2,PAL.white,0.16);
-    railingBars([15.66,1.45],[15.66,wB(15.66)-0.15],z+1.2,1.2,PAL.white,0.16);
-    railingBars([ELV.x1+0.03,1.43],[14.61,1.43],z,1.2,PAL.white,0.16);sBars(14.61,z,15.61,z+1.2,1.43);});
+    railingBars([0.2,0.1],[GX['3'],0.1],z+0.55,0.65,PAL.rail,0.16);railingBars([GX['3'],0.08],[14.61,0.08],z,1.2,PAL.rail,0.16);
+    sBars(14.61,z,15.61,z+1.2,0.08);railingBars([15.61,0.08],[20.11,0.08],z+1.2,1.2,PAL.rail,0.16);
+    railingBars([15.61,wB(15.61)-0.12],[20.11,wB(20.11)-0.12],z+1.2,1.2,PAL.rail,0.16);railingBars([20.06,0.08],[20.06,wB(20.06)-0.12],z+1.2,1.2,PAL.rail,0.16);
+    railingBars([GX['3']+0.05,wB(GX['3'])-0.12],[15.61,wB(15.61)-0.12],z,1.2,PAL.rail,0.16);
+    railingBars([15.66,1.45],[15.66,wB(15.66)-0.15],z+1.2,1.2,PAL.rail,0.16);
+    railingBars([ELV.x1+0.03,1.43],[14.61,1.43],z,1.2,PAL.rail,0.16);sBars(14.61,z,15.61,z+1.2,1.43);});
   obj('hoboi','TUM','HB','Hồ bơi tầng tum – thành nổi 1,2 m, sâu 1,2 → 1,6 m, ốp gạch Inax',{'Kích thước trong':'3.100 × 6.000 (x 16,81–19,91; y 0,2–6,2) – thành BTCT 200 (KT tr.87–88)','Chiều sâu':'1.200 phía trục A (dài 1.200) → dốc 3.540 → 1.600 phía trục B (dài 1.260); đáy phía sâu hạ 400 so với sàn tum (MC 2-2)','Thành hồ':'Cao 1.200 trên sàn tum, mặt trong ốp gạch Inax, đỉnh ốp đá','Thang xuống hồ':'Thang inox ở thành phía khu thư giãn, đầu sâu (ô vẽ trên MB tr.87 – chưa chú thích)','Tải trọng ước tính':'Nước ≈ 12–16 kN/m² + thành hồ → cần KC kiểm tra sàn tum (đáy hạ 400 phía sâu)','Thiết bị':'Bơm/lọc đặt dưới sàn khu thư giãn (“Bên dưới kỹ thuật hồ bơi”); DB.POOL 3 kW – chưa có bản vẽ lọc tuần hoàn'},'P8',()=>{
     const x0=16.81,x1=19.91,y0=0.2,y1=6.2,zt=z+1.2,zd=z-0.4,EXT=PAL.ext,TL=PAL.poolTile,yB=wB(18.3)-0.05;
     box(16.61,x0,0,yB,zd,zt,EXT);box(x1,20.11,0,yB,zd,zt,EXT);box(x0,x1,0,y0,zd,zt,EXT);box(x0,x1,y1,yB,zd,zt,EXT);
@@ -1171,7 +1171,7 @@ const FS_MAIN=`#version 300 es
 precision highp float;precision highp sampler2D;
 in vec3 vP,vN,vC;in float vM,vI;in vec4 vL;in vec2 vUV;
 uniform vec3 uEye,uSun,uSunCol,uSkyC,uGndC,uZen,uHor;uniform float uNight,uMode,uSel,uCut,uTime,uShadowOn,uXray;
-uniform sampler2D uShadow,uTex;out vec4 oC;
+uniform sampler2D uShadow,uTex;uniform vec3 uPaint[6];out vec4 oC;
 float h3(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){float s=0.0,a=0.5;for(int i=0;i<4;i++){s+=a*n3(p);p*=2.03;a*=0.5;}return s;}
@@ -1182,7 +1182,7 @@ float shadowF(vec3 N){vec3 s=vL.xyz/vL.w*0.5+0.5;if(s.x<0.0||s.x>1.0||s.y<0.0||s
 void main(){
  if(vP.z>uCut)discard;
  vec3 N=normalize(vN);vec3 V=normalize(uEye-vP);if(dot(N,V)<0.0)N=-N;
- vec3 c=pow(vC,vec3(2.2));int m=int(vM+0.5);float spec=0.03,gl=16.0,alpha=1.0,refl=0.0;vec3 em=vec3(0.0);
+ float sl=floor((vM+0.5)/32.0);int m=int(vM-sl*32.0+0.5);vec3 c=pow(sl>0.5?uPaint[int(sl)]:vC,vec3(2.2));float spec=0.03,gl=16.0,alpha=1.0,refl=0.0;vec3 em=vec3(0.0);
  if(uMode>0.5&&m!=4&&m!=5&&m!=25&&m!=13&&m!=20)m=0;
  vec3 a=abs(N);vec2 uv=a.z>0.6?vP.xy:(a.x>a.y?vP.yz:vP.xz);
  if(m==1){c*=0.82+0.3*fbm(vP*5.0);}
@@ -1226,7 +1226,7 @@ void main(){
  if(uXray>0.5&&m!=4&&m!=5&&m!=25)alpha=0.22;
  if(abs(vI-uSel)<0.5){col=mix(col,vec3(1.0,0.5,0.1),0.45);alpha=max(alpha,0.85);}
  float d=length(uEye-vP);col=mix(col,uHor,1.0-exp(-d*0.003));
- if(uMode<0.5){col*=0.78;col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);}
+ if(uMode<0.5){col*=0.66;col=(col*(2.51*col+0.03))/(col*(2.43*col+0.59)+0.14);}
  oC=vec4(pow(clamp(col,0.0,1.0),vec3(1.0/2.2)),alpha);}`;
 const VS_SH=`#version 300 es
 layout(location=0) in vec3 aP;uniform mat4 uLVP;out float vz;void main(){vz=aP.z;gl_Position=uLVP*vec4(aP,1.0);}`;
@@ -1286,7 +1286,7 @@ function visible(e){
 function rebuild(){const gl=G.gl;let no=0,nt=0,nl=0;const vis=[];
   EL.forEach((e,i)=>{if(!visible(e))return;vis.push(i);if(e.o){no+=e.o.d.length;nl+=e.o.ln.length;}if(e.t){nt+=e.t.d.length;nl+=e.t.ln.length;}});
   const O=new Float32Array(no),T=new Float32Array(nt),Lb=new Float32Array(nl);let po=0,pt=0,pl=0;G.td=[];
-  const patch=(A,off,len,idx,ov,keepT)=>{for(let k=off;k<off+len;k+=13){A[k+10]=idx;if(ov){const mm=A[k+9];if(keepT&&(mm===4||mm===5))continue;A[k+6]=ov[0];A[k+7]=ov[1];A[k+8]=ov[2];if(mm!==4&&mm!==5&&mm!==25)A[k+9]=0;}}};
+  const patch=(A,off,len,idx,ov,keepT)=>{for(let k=off;k<off+len;k+=13){A[k+10]=idx;if(ov){const mm=A[k+9]%32;if(keepT&&(mm===4||mm===5))continue;A[k+6]=ov[0];A[k+7]=ov[1];A[k+8]=ov[2];if(mm!==4&&mm!==5&&mm!==25)A[k+9]=0;}}};
   for(const i of vis){const e=EL[i],ov=overrideColor(e);
     if(e.o){O.set(e.o.d,po);patch(O,po,e.o.d.length,i,ov,false);po+=e.o.d.length;Lb.set(e.o.ln,pl);pl+=e.o.ln.length;}
     if(e.t){const f=pt/13;T.set(e.t.d,pt);patch(T,pt,e.t.d.length,i,ov,true);pt+=e.t.d.length;G.td.push({f,n:pt/13-f,c:e.ctr});Lb.set(e.t.ln,pl);pl+=e.t.ln.length;}}
@@ -1331,7 +1331,7 @@ function draw(){if(!G.gl)return;const gl=G.gl;if(G.dirty)rebuild();
   // vật thể đặc
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);const P=G.pM,u=P.u;gl.useProgram(P.p);
   gl.uniformMatrix4fv(u.uVP,false,cam.VP);gl.uniformMatrix4fv(u.uLVP,false,LVP);gl.uniform3fv(u.uEye,cam.eye);gl.uniform3fv(u.uSun,sun.dir);gl.uniform3fv(u.uSunCol,sun.sun);gl.uniform3fv(u.uSkyC,sun.sky);gl.uniform3fv(u.uGndC,sun.gnd);gl.uniform3fv(u.uZen,sun.zen);gl.uniform3fv(u.uHor,sun.hor);
-  gl.uniform1f(u.uNight,mode===0?sun.night:0);gl.uniform1f(u.uMode,mode);gl.uniform1f(u.uSel,V.sel?EL.indexOf(EBY[V.sel]):-5);gl.uniform1f(u.uCut,cut);gl.uniform1f(u.uTime,G.time);gl.uniform1f(u.uShadowOn,shadowOn?1:0);gl.uniform1f(u.uXray,0);
+  gl.uniform1f(u.uNight,mode===0?sun.night:0);gl.uniform1f(u.uMode,mode);gl.uniform1f(u.uSel,V.sel?EL.indexOf(EBY[V.sel]):-5);gl.uniform1f(u.uCut,cut);gl.uniform1f(u.uTime,G.time);gl.uniform1f(u.uShadowOn,shadowOn?1:0);gl.uniform1f(u.uXray,0);if(u['uPaint[0]'])gl.uniform3fv(u['uPaint[0]'],paintVec());
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G.shTex);gl.uniform1i(u.uShadow,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G.tex);gl.uniform1i(u.uTex,1);
   if(V.xray){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(u.uXray,1);}
   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);gl.bindVertexArray(G.O.vao);gl.drawArrays(gl.TRIANGLES,0,G.O.n);gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -1460,7 +1460,7 @@ function snapshot(){if(!G.gl)return;const s=Math.min(2,4096/cv.width);const w0=c
   draw();const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;const x=out.getContext('2d');x.drawImage(cv,0,0);drawLabels(x,s);
   const k=out.width/1600;x.fillStyle='rgba(10,14,20,.62)';x.fillRect(0,out.height-44*k,out.width,44*k);x.fillStyle='#fff';x.font=`600 ${17*k}px Segoe UI,Arial`;x.textBaseline='middle';
   x.fillText('Q-APARTMENT · Căn hộ cho thuê 01 Phan Thúc Duyện, Đà Nẵng',16*k,out.height-22*k);x.textAlign='right';x.font=`${14*k}px Segoe UI,Arial`;x.fillStyle='#f0c48a';
-  x.fillText((V.lvl?lv(V.lvl).name+' · ':'')+({real:'Render chân thực',sketch:'SketchUp'}[V.color]||'Màu mã hóa')+' · '+$('#hourV').textContent+' · '+dd(TODAY),out.width-16*k,out.height-22*k);
+  x.fillText((V.lvl?lv(V.lvl).name+' · ':'')+({real:'Render chân thực',sketch:'SketchUp'}[V.color]||'Màu mã hóa')+' · Màu: '+paintName()+' · '+$('#hourV').textContent+' · '+dd(TODAY),out.width-16*k,out.height-22*k);
   cv.width=w0;cv.height=h0;G.pk=null;draw();
   out.toBlob(b=>dl('Q-Apartment_'+TODAY+'_'+String(Date.now()).slice(-5)+'.png',b,'image/png'),'image/png');}
 /* 4D */
@@ -1486,8 +1486,109 @@ function initModelUI(){
   $('#bLbl').onclick=()=>{V.lbl=!V.lbl;$('#bLbl').classList.toggle('on',V.lbl);render();};
   $('#bEdge').onclick=()=>{V.edges=!V.edges;$('#bEdge').classList.toggle('on',V.edges);render();};
   $('#bSpin').onclick=()=>{V.spin=!V.spin;$('#bSpin').classList.toggle('on',V.spin);render();};
+  initPaintUI();
   $('#bSnap').onclick=snapshot;$('#bObj').onclick=exportOBJ;
   window.addEventListener('resize',()=>{if(curTabModel())resize();});}
+/* ====================================================================
+   PHỐI MÀU SƠN & GÓC PHỐI CẢNH (cho chủ nhà chọn)
+   ==================================================================== */
+const PAINT_SLOTS=[['Tường thân nhà','Tường bao, mặt hậu, mặt bên, tầng tum'],['Mảng nhấn mặt tiền','Hộp hoa bo R200, tường vòm, lam đứng, gờ cửa sổ'],['Khung cửa nhôm','Cửa sổ, cửa vòm, vách kính'],['Lan can sắt','Lan can 15×15 sân thượng, hồ bơi'],['Màu kính','Kính cửa, vách kính, lan can kính']];
+const SCHEMES=[
+ {n:'Theo thiết kế',d:'Kem sáng, khung nâu đồng – đúng phối cảnh hồ sơ',c:['#e9dcc4','#e9dcc4','#3a3029','#f2f2f0','#8fb8cc']},
+ {n:'Trắng hiện đại',d:'Trắng ấm, khung & lan can đen – sạch, dễ cho thuê',c:['#f3f2ee','#f3f2ee','#1f2022','#1f2022','#6c8593']},
+ {n:'Kem – be cát',d:'Hộp hoa và vòm be cát, khung nâu – ấm kiểu resort',c:['#efe6d6','#d2b48c','#5a3d2b','#f2f2f0','#8aa9b5']},
+ {n:'Xám ghi – nhấn trắng',d:'Thân xám ghi, mặt tiền trắng nổi khối, khung đen',c:['#9c9e9d','#f2f0eb','#26282b','#26282b','#5b7482']},
+ {n:'Trắng – xanh sage',d:'Mảng nhấn xanh xô thơm, hợp cây xanh ban công',c:['#f1eee6','#9fb39a','#38463a','#f2f2f0','#8fb8cc']},
+ {n:'Đông Dương',d:'Vàng kem, mặt tiền trắng, khung xanh rêu – hoài cổ',c:['#ead7a2','#f5efe0','#2f4b3c','#2f4b3c','#7fa3a8']},
+ {n:'Đất nung',d:'Kem hồng, mảng nhấn terracotta – Địa Trung Hải',c:['#efe1d2','#c47e5c','#4a3127','#f2f2f0','#8fb2c0']},
+ {n:'Navy sang trọng',d:'Trắng + mảng nhấn xanh navy, khung đen – cao cấp',c:['#f2f1ed','#2e3d55','#1e2532','#1e2532','#5e7488']}];
+const PAINT={c:SCHEMES[0].c.slice(),k:0};
+try{const o=JSON.parse(localStorage.getItem('qapt-paint')||'null');if(o&&Array.isArray(o.c)&&o.c.length===5){PAINT.c=o.c;PAINT.k=o.k;}}catch(e){}
+function paintVec(){const a=[0,0,0];PAINT.c.forEach(h=>a.push(...C(h)));return new Float32Array(a);}
+function paintName(){return PAINT.k>=0?SCHEMES[PAINT.k].n:'Tùy chỉnh';}
+function paintSave(){try{localStorage.setItem('qapt-paint',JSON.stringify(PAINT));}catch(e){}}
+function paintSvg(c,w=78,h=64){return `<svg viewBox="0 0 78 64" width="${w}" height="${h}"><rect x="2" y="2" width="74" height="60" rx="4" fill="#cfd9e3"/><rect x="6" y="10" width="46" height="52" fill="${c[0]}" stroke="#0002"/>`+
+  [0,1,2].map(i=>`<rect x="12" y="${16+i*15}" width="10" height="9" fill="${c[4]}" stroke="${c[2]}" stroke-width="1.3"/><rect x="32" y="${16+i*15}" width="10" height="9" fill="${c[4]}" stroke="${c[2]}" stroke-width="1.3"/>`).join('')+
+  `<rect x="52" y="8" width="20" height="54" fill="${c[1]}" stroke="#0002"/><path d="M56 34v-8a6 6 0 0 1 12 0v8z" fill="${c[4]}" stroke="${c[2]}" stroke-width="1.3"/><rect x="54" y="44" width="16" height="7" rx="2" fill="${c[1]}" stroke="#0003"/><circle cx="58" cy="43" r="2.4" fill="#4f8a3a"/><circle cx="63" cy="42" r="2.6" fill="#5f9a40"/><circle cx="67" cy="43" r="2.2" fill="#4f8a3a"/>`+
+  `<path d="M6 9h46" stroke="${c[3]}" stroke-width="1.5"/>${[10,16,22,28,34,40,46].map(x=>`<path d="M${x} 4v5" stroke="${c[3]}" stroke-width="1"/>`).join('')}<path d="M6 4h46" stroke="${c[3]}" stroke-width="1.5"/></svg>`;}
+function applyPaint(c,k){PAINT.c=c.slice();PAINT.k=k;paintSave();paintUIsync();G.pk=null;render();}
+/* góc phối cảnh: [tên, mô tả, eye, target, giờ] */
+const SHOTS=[
+ ['Góc phố – tầm mắt','Đứng trên vỉa hè đối diện, nắng chiều',[44,-9,1.7],[17,3.2,10],15.5],
+ ['Chính diện mặt tiền','Nhìn thẳng như bản vẽ mặt đứng',[60,3.2,9.6],[23,3.2,9.6],16.3],
+ ['Ngước nhìn từ vỉa hè','Góc thấp, công trình vươn cao',[28.5,-5,1.6],[21.5,2.2,13.5],16],
+ ['Hoàng hôn','Nắng xiên vàng cam trên mặt tiền',[40,-14,2.2],[16,3,10.5],17.65],
+ ['Đêm lên đèn','Căn hộ sáng đèn, nhìn từ đường',[42,-7,1.8],[17,3.3,9.5],19.4],
+ ['Chim bay','Toàn cảnh khối nhà và sân thượng',[50,-30,40],[11,3.3,9],13.5],
+ ['Sân thượng hồ bơi','Khu thư giãn tầng tum lúc chiều tà',[22.5,5.7,20.1],[16.5,2.0,19.0],17.3],
+ ['Mặt bên trục A','Toàn bộ mặt bên có cửa sổ',[12,-38,7],[11.5,3,9.5],11],
+ ['Mặt hậu','Phía sau: lô gia và dàn nóng',[-26,-16,9],[4,3,9.5],9]];
+let tween=null,tour=null;
+function setHourUI(h){V.hour=h;$('#hour').value=h;const hh=Math.floor(h),mm=Math.round((h-hh)*60);$('#hourV').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
+function camFrom(eye,tg){const d=sub(eye,tg);let L=Math.hypot(d[0],d[1],d[2]);if(cv.height>cv.width*1.05&&L>20)L*=1.5;return{tg:tg.slice(),dist:L,yaw:Math.atan2(d[1],d[0]),pitch:Math.asin(d[2]/Math.hypot(d[0],d[1],d[2]))};}
+function goShot(i,anim=true){const s=SHOTS[i];V.lvl='';V.cut=99;$('#cut').value=99;$('#cutV').textContent='—';V.spin=false;$('#bSpin').classList.remove('on');G.dirty=true;buildBrowser();
+  const A={tg:V.tg.slice(),dist:V.dist,yaw:V.yaw,pitch:V.pitch,h:V.hour},B=Object.assign(camFrom(s[2],s[3]),{h:s[4]});
+  let dy=B.yaw-A.yaw;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;
+  $$('#ppShots .shot').forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(!anim){V.tg=B.tg;V.dist=B.dist;V.yaw=A.yaw+dy;V.pitch=B.pitch;setHourUI(B.h);render();return;}
+  const t0=performance.now(),T=1600;cancelAnimationFrame(tween);
+  const step=now=>{let t=Math.min(1,(now-t0)/T);t=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    V.tg=mix3(A.tg,B.tg,t);V.dist=Math.exp(Math.log(A.dist)+(Math.log(B.dist)-Math.log(A.dist))*t);V.yaw=A.yaw+dy*t;V.pitch=A.pitch+(B.pitch-A.pitch)*t;setHourUI(A.h+(B.h-A.h)*t);draw();
+    if(t<1)tween=requestAnimationFrame(step);else render();};tween=requestAnimationFrame(step);}
+function tourToggle(){const b=$('#ppTour');if(tour){clearInterval(tour);tour=null;b.textContent='▶ Trình chiếu tự động';return;}
+  let i=0;const order=[0,3,2,5,6,1,4];b.textContent='■ Dừng trình chiếu';goShot(order[0]);tour=setInterval(()=>{i=(i+1)%order.length;if(i===0&&$('#ppTourC').checked){const k=((PAINT.k<0?0:PAINT.k)+1)%SCHEMES.length;applyPaint(SCHEMES[k].c,k);}goShot(order[i]);},4600);}
+async function paintCompare(){if(!G.gl)return;const keep={c:PAINT.c.slice(),k:PAINT.k};const btn=$('#ppCmp');btn.disabled=true;btn.textContent='Đang dựng…';
+  await new Promise(r=>setTimeout(r,30));
+  const n=SCHEMES.length,cols=4,rows=Math.ceil(n/cols),cw=cv.width,ch=cv.height,sc=Math.min(1,900/cw),w=Math.round(cw*sc),h=Math.round(ch*sc),hd=64,ft=46;
+  const out=document.createElement('canvas');out.width=cols*w+(cols+1)*12;out.height=hd+rows*(h+ft)+(rows+1)*12;const x=out.getContext('2d');
+  x.fillStyle='#f4f1ea';x.fillRect(0,0,out.width,out.height);x.fillStyle='#1d2630';x.font='700 30px Segoe UI,Arial';x.textBaseline='middle';x.fillText('Q-APARTMENT · Bảng so sánh phương án màu sơn mặt ngoài',16,hd/2);
+  x.font='16px Segoe UI,Arial';x.textAlign='right';x.fillStyle='#6b6152';x.fillText('01 Phan Thúc Duyện, Đà Nẵng · '+$('#hourV').textContent+' · '+dd(TODAY),out.width-16,hd/2);x.textAlign='left';
+  for(let i=0;i<n;i++){PAINT.c=SCHEMES[i].c.slice();PAINT.k=i;G.pk=null;draw();const cx=12+(i%cols)*(w+12),cy=hd+12+Math.floor(i/cols)*(h+ft+12);
+    x.drawImage(cv,cx,cy,w,h);x.fillStyle='#fff';x.fillRect(cx,cy+h,w,ft);x.fillStyle='#1d2630';x.font='700 17px Segoe UI,Arial';x.fillText((i+1)+'. '+SCHEMES[i].n,cx+10,cy+h+16);
+    x.font='12px Segoe UI,Arial';x.fillStyle='#6b6152';x.fillText(SCHEMES[i].d,cx+10,cy+h+35);
+    SCHEMES[i].c.forEach((c,j)=>{x.fillStyle=c;x.fillRect(cx+w-24-(4-j)*22,cy+h+12,18,22);x.strokeStyle='#0003';x.strokeRect(cx+w-24-(4-j)*22,cy+h+12,18,22);});}
+  PAINT.c=keep.c;PAINT.k=keep.k;G.pk=null;draw();btn.disabled=false;btn.textContent='🖼 Xuất bảng so sánh 8 phương án';
+  out.toBlob(b=>dl('Q-Apartment_SoSanhMauSon_'+TODAY+'.png',b,'image/png'),'image/png');}
+function paintUIsync(){if(!$('#ppSch'))return;$$('#ppSch .sch').forEach((b,i)=>b.classList.toggle('on',i===PAINT.k));
+  $$('#ppCus input').forEach((inp,i)=>{inp.value=PAINT.c[i];});$('#ppCur').innerHTML=paintSvg(PAINT.c,92,76)+`<div><b>${paintName()}</b><div class="mu">${PAINT.k>=0?SCHEMES[PAINT.k].d:'Màu chọn riêng từng mảng'}</div><div class="hx">${PAINT.c.map((c,i)=>`<span title="${PAINT_SLOTS[i][0]}"><i style="background:${c}"></i>${c.toUpperCase()}</span>`).join('')}</div></div>`;}
+function initPaintUI(){if($('#paintP'))return;
+  const st=document.createElement('style');st.textContent=`
+#paintP{position:absolute;top:96px;right:12px;width:340px;max-height:calc(100% - 150px);overflow:auto;background:rgba(20,30,41,.96);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px #0008;z-index:6;display:none;font-size:13px}
+#paintP.on{display:block}#paintP .hd{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:#141e29;z-index:1}
+#paintP .hd b{flex:1;font-size:14px}#paintP .tabs{display:flex;gap:4px}#paintP .tabs button,#paintP .x{background:var(--p2);border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:4px 9px;cursor:pointer}
+#paintP .tabs button.on{background:var(--ac);color:#1a1207;border-color:var(--ac);font-weight:600}#paintP .bd{padding:10px 12px}
+#ppCur{display:flex;gap:10px;align-items:center;background:var(--p2);border-radius:8px;padding:8px;margin-bottom:10px}#ppCur .mu{font-size:11.5px;margin:2px 0 4px}
+#ppCur .hx{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:10.5px;color:var(--mu);font-family:Consolas,monospace}#ppCur .hx i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;border:1px solid #0005;vertical-align:-1px}
+#ppSch{display:grid;grid-template-columns:1fr 1fr;gap:7px}#ppSch .sch{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px;cursor:pointer;text-align:left;color:var(--tx)}
+#ppSch .sch:hover{border-color:var(--ac2)}#ppSch .sch.on{border-color:var(--ac);box-shadow:0 0 0 2px #f0a33c55}#ppSch .sch svg{display:block;width:100%;height:auto;border-radius:5px}
+#ppSch .sch b{display:block;font-size:12.5px;margin-top:4px}#ppSch .sch span{display:block;font-size:10.5px;color:var(--mu);line-height:1.3}
+#ppCus{margin-top:10px;border-top:1px solid var(--ln);padding-top:8px}#ppCus label{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}#ppCus label span{flex:1}#ppCus label small{display:block;color:var(--mu);font-size:10.5px}
+#ppCus input{width:38px;height:26px;border:1px solid var(--ln);border-radius:5px;padding:0;background:none;cursor:pointer}
+#paintP .acts{display:flex;flex-direction:column;gap:6px;margin-top:10px}#paintP .acts button{background:var(--p3);border:1px solid var(--ln);color:var(--tx);border-radius:7px;padding:7px;cursor:pointer;font-size:12.5px}
+#paintP .acts button.pri{background:var(--ac);color:#1a1207;border-color:var(--ac);font-weight:600}#paintP .note{font-size:11px;color:var(--mu);margin-top:8px;line-height:1.4}
+#ppShots{display:grid;grid-template-columns:1fr;gap:6px}#ppShots .shot{display:flex;gap:9px;align-items:center;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;cursor:pointer;color:var(--tx);text-align:left}
+#ppShots .shot:hover{border-color:var(--ac2)}#ppShots .shot.on{border-color:var(--ac)}#ppShots .shot em{font-style:normal;font-size:19px;width:26px;text-align:center}#ppShots .shot b{display:block;font-size:12.5px}#ppShots .shot span{font-size:11px;color:var(--mu)}
+@media (max-width:760px){#paintP{left:6px;right:6px;width:auto;top:auto;bottom:56px;max-height:58%}}`;
+  document.head.appendChild(st);
+  const ic=['🚶','▭','⬆','🌇','🌙','🛩','🏊','◧','⟲'];
+  const p=document.createElement('div');p.id='paintP';p.innerHTML=`<div class="hd"><b>🎨 Phối màu & phối cảnh</b><div class="tabs"><button data-t="c" class="on">Màu sơn</button><button data-t="v">Góc nhìn</button></div><button class="x" id="ppX">✕</button></div>
+  <div class="bd" id="ppC"><div id="ppCur"></div><div class="mu" style="margin:0 0 6px">Chọn bộ màu có sẵn (bấm để xem ngay trên mô hình):</div><div id="ppSch">${SCHEMES.map((s,i)=>`<button class="sch">${paintSvg(s.c)}<b>${i+1}. ${s.n}</b><span>${s.d}</span></button>`).join('')}</div>
+   <div id="ppCus"><div class="mu" style="margin-bottom:4px">Hoặc chỉnh từng mảng theo ý chủ nhà:</div>${PAINT_SLOTS.map((s,i)=>`<label><span>${s[0]}<small>${s[1]}</small></span><input type="color" data-i="${i}"></label>`).join('')}</div>
+   <div class="acts"><button class="pri" id="ppCmp">🖼 Xuất bảng so sánh 8 phương án</button><button id="ppSnap">📷 Chụp ảnh phương án đang chọn</button></div>
+   <div class="note">Mẹo: chọn góc “Góc phố – tầm mắt” hoặc “Hoàng hôn” rồi xuất bảng so sánh để gửi chủ nhà. Màu trên màn hình mang tính minh họa – khi chốt nên đối chiếu quạt màu của hãng sơn và sơn thử mẫu thực tế ≥ 1 m² ngoài nắng.</div></div>
+  <div class="bd" id="ppV" style="display:none"><div id="ppShots">${SHOTS.map((s,i)=>`<button class="shot"><em>${ic[i]}</em><div><b>${s[0]}</b><span>${s[1]}</span></div></button>`).join('')}</div>
+   <div class="acts"><button class="pri" id="ppTour">▶ Trình chiếu tự động</button><label class="mu" style="font-size:12px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ppTourC"> Đổi bộ màu sau mỗi vòng trình chiếu</label><button id="ppSnap2">📷 Chụp góc này (PNG)</button></div>
+   <div class="note">Mỗi góc tự đặt camera và giờ nắng phù hợp. Có thể kéo thanh ☀ để chỉnh giờ, hoặc xoay chuột để tinh chỉnh trước khi chụp.</div></div>`;
+  $('#vp').appendChild(p);
+  const tb=$('#bSnap').parentElement;const bt=document.createElement('button');bt.id='bPaint';bt.title='Chọn màu sơn & góc phối cảnh cho chủ nhà';bt.textContent='🎨 Phối màu';tb.insertBefore(bt,tb.firstChild);
+  bt.onclick=()=>{const on=!p.classList.contains('on');p.classList.toggle('on',on);bt.classList.toggle('on',on);if(on&&V.color!=='real'&&V.color!=='sketch'){V.color='real';$('#colorBy').value='real';G.dirty=true;legend();render();}};
+  $('#ppX').onclick=()=>bt.onclick();
+  $$('#paintP .tabs button').forEach(b=>b.onclick=()=>{$$('#paintP .tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#ppC').style.display=b.dataset.t==='c'?'':'none';$('#ppV').style.display=b.dataset.t==='v'?'':'none';});
+  $$('#ppSch .sch').forEach((b,i)=>b.onclick=()=>applyPaint(SCHEMES[i].c,i));
+  $$('#ppCus input').forEach(inp=>inp.oninput=()=>{const c=PAINT.c.slice();c[+inp.dataset.i]=inp.value;const k=SCHEMES.findIndex(s=>s.c.every((h,j)=>h.toLowerCase()===c[j].toLowerCase()));applyPaint(c,k);});
+  $$('#ppShots .shot').forEach((b,i)=>b.onclick=()=>goShot(i));
+  $('#ppCmp').onclick=paintCompare;$('#ppSnap').onclick=snapshot;$('#ppSnap2').onclick=snapshot;$('#ppTour').onclick=tourToggle;
+  paintUIsync();}
 
 /* ====================================================================
    6. TỔNG QUAN
